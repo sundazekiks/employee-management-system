@@ -7,18 +7,23 @@ import com.employee_mngment.app.model.Department;
 import com.employee_mngment.app.model.Employee;
 import com.employee_mngment.app.service.DepartmentService;
 import com.employee_mngment.app.service.EmployeeService;
+import com.employee_mngment.app.service.WorkLogService;
 @Component
 public class MenuHandlers {
 
     private final DepartmentService departmentService;
     private final EmployeeService employeeService;
+    private final WorkLogService workLogService;
     private final Scanner scanner;
-    public MenuHandlers(DepartmentService departmentService, EmployeeService employeeService) {
+    
+    public MenuHandlers(DepartmentService departmentService, EmployeeService employeeService, WorkLogService workLogService) {
         this.departmentService = departmentService;
         this.employeeService = employeeService;
         this.scanner = new Scanner(System.in);
+        this.workLogService = workLogService;
     }
 
+    
     
 
     public void handleListDepartments() {
@@ -103,7 +108,7 @@ public class MenuHandlers {
     public  void handleEditDepartment() {
         System.out.println("Editing department...");
         
-        MenuHandlers menuHandlers = new MenuHandlers(departmentService, employeeService);
+        MenuHandlers menuHandlers = new MenuHandlers(departmentService, employeeService, workLogService);
         menuHandlers.handleListDepartments();
         System.out.print("Enter the ID of the department to edit: ");
         long departmentId = scanner.nextLong();
@@ -120,7 +125,7 @@ public class MenuHandlers {
     }
     public  void handleEditEmployee() {
         System.out.println("Editing employee...");
-        MenuHandlers menuHandlers = new MenuHandlers(departmentService, employeeService);
+        MenuHandlers menuHandlers = new MenuHandlers(departmentService, employeeService, workLogService);
         menuHandlers.handleListEmployees();
         System.out.print("Enter the ID of the employee to edit: ");
         long employeeId = scanner.nextLong();
@@ -140,8 +145,27 @@ public class MenuHandlers {
         System.out.println("Listing employees by department: " + departmentName);
         employeeService.getTotalSalaryExpensesByDepartment(departmentName);
     }
+
     public  void handleLogWorkHours() {
-        System.out.println("Logging work hours...");
-        // TODO: Add logic to log work hours
+        System.err.println(" ");
+        
+        System.err.println("All Employess: ");
+        handleListEmployees();
+        
+        workLogService.printCurrentWorkLogs();
+    }
+
+
+    public void handleWorkLogsDisplayByDepartment(String deparmentName){
+        Department department = departmentService.getDepartmentByName(deparmentName);
+
+        if (department == null) {
+            System.out.println("Department not found.");
+            return;
+        }
+        System.out.println("\n"+department.getName().toUpperCase()+ " Members" + "\n");
+        employeeService.getEmployeesByDepartmentId(department.getId());
+
+        workLogService.printCurrentWorkLogs(department.getId());
     }
 }

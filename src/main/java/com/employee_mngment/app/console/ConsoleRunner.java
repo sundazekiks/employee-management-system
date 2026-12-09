@@ -14,6 +14,8 @@ public class ConsoleRunner {
         System.out.println("""
 
                 ===== Employee Management System =====
+
+
                 1. List departments (with head counts)
                 2. List employees ARGS: [department name] (optional)
                 3. Add department 
@@ -57,7 +59,13 @@ public class ConsoleRunner {
                         menuHandlers.handleDepartmentSalaryExpenses(input);
                     }
                 }
-                case "8" -> menuHandlers.handleLogWorkHours();
+                case "8" -> {
+                    if (input.isEmpty()) {
+                        menuHandlers.handleLogWorkHours();
+                    } else {
+                        menuHandlers.handleWorkLogsDisplayByDepartment(input);
+                    }
+                }
                 case "0", "exit" -> {
                     System.out.println("Exiting...");
                     return;

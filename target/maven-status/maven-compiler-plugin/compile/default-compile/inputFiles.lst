@@ -3,8 +3,12 @@
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/console/MenuHandlers.java
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/model/Department.java
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/model/Employee.java
+/Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/model/WorkLogs.java
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/repository/DepartmentRepository.java
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/repository/DepartmentSummary.java
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/repository/EmployeeRepository.java
+/Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/repository/WorkLogRepository.java
+/Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/repository/WorkLogSummary.java
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/service/DepartmentService.java
 /Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/service/EmployeeService.java
+/Users/travisabuton/Personal Files/School Files/employee_mngmnt/src/main/java/com/employee_mngment/app/service/WorkLogService.java
