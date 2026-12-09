@@ -53,7 +53,7 @@ The program stores all of its data in a PostgreSQL database, and it reaches that
 
 I wrote this project to practice designing a relational schema, mapping it to Java entities, and writing real queries against it. It also gave me practice with a layered architecture (console, service, repository, model), safe handling of user input, and correct handling of money values with `BigDecimal`.
 
-[Software Demo Video](http://youtube.link.goes.here)
+[Software Demo Video](https://youtu.be/HbdegBa9yPU)
 
 # Relational Database
 
